@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 85vh;">
+
+    <div class="col-md-4">
+
+        <div class="card register-card p-4">
+
+            <!-- TITLE -->
+            <div class="text-center mb-4">
+                <h4 class="fw-semibold mb-1">Create Account</h4>
+                <small class="text-muted">Sign up to get started</small>
+            </div>
+
+            <!-- FORM -->
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- USERNAME -->
+                <div class="mb-3">
+                    <label class="form-label small text-muted">Username</label>
+                    <input type="text" name="username" class="form-control" required>
+                </div>
+
+                <!-- EMAIL -->
+                <div class="mb-3">
+                    <label class="form-label small text-muted">Email</label>
+                    <input type="email" name="email" class="form-control" required>
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="mb-3">
+                    <label class="form-label small text-muted">Password</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+
+                <!-- BUTTON -->
+                <div class="d-grid">
+                    <button class="btn btn-success">
+                        Create Account
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- FOOTER -->
+            <div class="text-center mt-4">
+                <small class="text-muted">
+                    Already have an account?
+                    <a href="{% url 'login' %}" class="fw-semibold text-decoration-none">
+                        Login
+                    </a>
+                </small>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+/* BACKGROUND */
+body {
+    background: #f5f7fb;
+}
+
+/* CARD STYLE */
+.register-card {
+    border: 1px solid #eee;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+/* INPUT FOCUS */
+.form-control {
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: #198754;
+}
+
+</style>
+
+{% endblock %}

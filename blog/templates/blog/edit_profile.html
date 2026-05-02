@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card border-0 shadow-lg p-4">
+
+                <h3 class="text-center mb-4 fw-bold">
+                    👤 Edit Profile
+                </h3>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- CURRENT IMAGE -->
+                    <div class="text-center mb-3">
+                        {% if user.profile.image %}
+                            <img src="{{ user.profile.image.url }}"
+                                 id="preview"
+                                 style="width:120px; height:120px; object-fit:cover; border-radius:50%; border:3px solid #ddd;">
+                        {% else %}
+                            <i class="bi bi-person-circle"
+                               id="preview"
+                               style="font-size:80px; color:#888;"></i>
+                        {% endif %}
+                    </div>
+
+                    <!-- IMAGE UPLOAD -->
+                    <div class="mb-3">
+                        <label class="form-label">Profile Image</label>
+                        <input type="file"
+                               name="image"
+                               class="form-control"
+                               onchange="previewImage(event)">
+                    </div>
+
+                    <!-- USERNAME -->
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text"
+                               name="username"
+                               value="{{ user.username }}"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email"
+                               name="email"
+                               value="{{ user.email }}"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <!-- FIRST NAME -->
+                    <div class="mb-3">
+                        <label class="form-label">First Name</label>
+                        <input type="text"
+                               name="first_name"
+                               value="{{ user.first_name }}"
+                               class="form-control">
+                    </div>
+
+                    <!-- LAST NAME -->
+                    <div class="mb-3">
+                        <label class="form-label">Last Name</label>
+                        <input type="text"
+                               name="last_name"
+                               value="{{ user.last_name }}"
+                               class="form-control">
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="d-flex justify-content-between">
+
+                        <a href="{% url 'user_profile' %}"
+                           class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            💾 Save Changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ✅ IMAGE PREVIEW SCRIPT -->
+<script>
+function previewImage(event) {
+    const preview = document.getElementById('preview');
+    const file = event.target.files[0];
+
+    if (file) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            // replace icon with image if needed
+            if (preview.tagName !== "IMG") {
+                const img = document.createElement("img");
+                img.id = "preview";
+                img.style.width = "120px";
+                img.style.height = "120px";
+                img.style.objectFit = "cover";
+                img.style.borderRadius = "50%";
+                img.style.border = "3px solid #ddd";
+                preview.replaceWith(img);
+            }
+
+            document.getElementById('preview').src = e.target.result;
+        }
+
+        reader.readAsDataURL(file);
+    }
+}
+</script>
+
+{% endblock %}

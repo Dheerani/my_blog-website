@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="card border-0 shadow-lg rounded-4 text-center p-4">
+
+                <!-- PROFILE IMAGE -->
+                <div class="mb-3">
+                    {% if user.profile.image %}
+                        <img src="{{ user.profile.image.url }}"
+                             class="rounded-circle shadow"
+                             style="width:120px; height:120px; object-fit:cover;">
+                    {% else %}
+                        <i class="bi bi-person-circle text-secondary"
+                           style="font-size:90px;"></i>
+                    {% endif %}
+                </div>
+
+                <!-- USERNAME -->
+                <h4 class="fw-bold mb-1">{{ user.username }}</h4>
+                <p class="text-muted mb-3">User Profile</p>
+
+                <hr>
+
+                <!-- USER INFO -->
+                <div class="text-start">
+
+                    <div class="mb-3">
+                        <small class="text-muted">First Name</small>
+                        <h6 class="fw-semibold">{{ user.first_name|default:"Not set" }}</h6>
+                    </div>
+
+                    <div class="mb-3">
+                        <small class="text-muted">Last Name</small>
+                        <h6 class="fw-semibold">{{ user.last_name|default:"Not set" }}</h6>
+                    </div>
+
+                    <div class="mb-3">
+                        <small class="text-muted">Email</small>
+                        <h6 class="fw-semibold">{{ user.email|default:"Not set" }}</h6>
+                    </div>
+
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="d-flex justify-content-between mt-4">
+
+                    <div>
+                        <a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm">
+                            ⬅ Back
+                        </a>
+
+                        <a href="{% url 'home' %}" class="btn btn-outline-dark btn-sm">
+                            🏠 Home
+                        </a>
+                    </div>
+
+                    <a href="{% url 'edit_profile' %}" class="btn btn-primary btn-sm">
+                        ✏ Edit Profile
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+.card {
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+</style>
+
+{% endblock %}

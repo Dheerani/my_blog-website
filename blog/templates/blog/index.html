@@ -1,0 +1,136 @@
+{% comment %} {% extends 'base.html' %}
+
+{% block title %}Latest Posts{% endblock %}
+
+{% block content %}
+
+
+
+<!-- SLIDER -->
+{% comment %} <div class="container mt-5">
+
+    <div id="postCarousel" class="carousel slide shadow-lg rounded overflow-hidden" data-bs-ride="carousel">
+
+        <!-- INDICATORS -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#postCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#postCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#postCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <!-- SLIDES -->
+        <div class="carousel-inner">
+
+            <!-- SLIDE 1 -->
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5"
+                     class="d-block w-100"
+                     style="height: 420px; object-fit: cover;">
+                <div class="carousel-caption bg-dark bg-opacity-50 rounded">
+                    <h5>🤖 Artificial Intelligence</h5>
+                    <p>Future of smart technology</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a"
+                     class="d-block w-100"
+                     style="height: 420px; object-fit: cover;">
+                <div class="carousel-caption bg-dark bg-opacity-50 rounded">
+                    <h5>🏏 Sports World</h5>
+                    <p>Cricket, Football & more action</p>
+                </div>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475"
+                     class="d-block w-100"
+                     style="height: 420px; object-fit: cover;">
+                <div class="carousel-caption bg-dark bg-opacity-50 rounded">
+                    <h5>💻 Technology</h5>
+                    <p>Innovation & digital future</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CONTROLS -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#postCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#postCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+
+</div> {% endcomment %}
+
+<!-- POSTS SECTION -->
+<div class="container mt-5">
+
+    <h2 class="mb-4 fw-bold">📚 Latest Posts</h2>
+
+    <div class="row">
+
+        {% for post in posts %}
+        <div class="col-md-4 mb-4">
+
+            <div class="card post-card shadow-lg border-0 h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title fw-bold">{{ post.title }}</h5>
+
+                    <p class="card-text text-muted">
+                        {{ post.content|truncatewords:20 }}
+                    </p>
+
+                    <a href="{% url 'post_detail' post.id %}" class="btn btn-dark btn-sm w-100">
+                        Read More →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- STYLE -->
+<style>
+
+/* HERO */
+.hero-section {
+    height: 65vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1499750310107-5fef28a66643');
+    background-size: cover;
+    background-position: center;
+}
+
+/* CARD */
+.post-card {
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.post-card:hover {
+    transform: translateY(-6px);
+}
+
+/* CAROUSEL TEXT */
+.carousel-caption {
+    padding: 10px;
+}
+
+</style>
+
+{% endblock %} {% endcomment %}

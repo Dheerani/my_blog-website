@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Post{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow-lg p-4">
+
+                <h3 class="mb-4">✏ Update Post</h3>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- TITLE -->
+                    <div class="mb-3">
+                        <label>Title</label>
+                        <input type="text"
+                               name="title"
+                               value="{{ post.title }}"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <!-- CONTENT -->
+                    <div class="mb-3">
+                        <label>Content</label>
+                        <textarea name="content"
+                                  rows="6"
+                                  class="form-control"
+                                  required>{{ post.content }}</textarea>
+                    </div>
+
+                    <!-- CURRENT IMAGE -->
+                    {% if post.image %}
+                        <div class="mb-3">
+                            <label>Current Image</label><br>
+                            <img src="{{ post.image.url }}"
+                                 class="img-fluid rounded"
+                                 style="max-height:250px;">
+                        </div>
+                    {% endif %}
+
+                    <!-- NEW IMAGE -->
+                    <div class="mb-3">
+                        <label>Change Image</label>
+                        <input type="file"
+                               name="image"
+                               class="form-control">
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="d-flex justify-content-between">
+
+                        <a href="{% url 'post_detail' post.id %}"
+                           class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Update Post
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

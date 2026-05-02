@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Post{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 p-4">
+
+                <h2 class="mb-4 text-center">➕ Create New Post</h2>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- TITLE -->
+                    <div class="mb-3">
+                        <label class="form-label">Title</label>
+                        <input type="text"
+                               name="title"
+                               class="form-control"
+                               placeholder="Enter post title"
+                               required>
+                    </div>
+
+                    <!-- CONTENT -->
+                    <div class="mb-3">
+                        <label class="form-label">Content</label>
+                        <textarea name="content"
+                                  rows="6"
+                                  class="form-control"
+                                  placeholder="Write your post..."
+                                  required></textarea>
+                    </div>
+
+<!-- CATEGORY -->
+<div class="mb-3">
+    <label class="form-label">Category</label>
+
+    <select name="category" class="form-select">
+        <option value="">Select Category</option>
+
+        {% for cat in categories %}
+            <option value="{{ cat }}">{{ cat }}</option>
+        {% endfor %}
+
+    </select>
+</div>
+                    <!-- IMAGE -->
+                    <div class="mb-3">
+                        <label class="form-label">Upload Image</label>
+                        <input type="file"
+                               name="image"
+                               class="form-control">
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="d-flex justify-content-between">
+
+                        <a href="{% url 'home' %}" class="btn btn-secondary">
+                            ← Cancel
+                        </a>
+
+                        <button type="submit" class="btn btn-success">
+                            🚀 Publish
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

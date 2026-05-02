@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 85vh;">
+
+    <div class="col-md-4">
+
+        <div class="card login-card p-4">
+
+            <!-- TITLE -->
+            <div class="mb-4 text-center">
+                <h4 class="fw-semibold mb-1">Sign in</h4>
+                <small class="text-muted">Access your account</small>
+            </div>
+
+            <!-- FORM -->
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label small text-muted">Username</label>
+                    <input type="text" name="username" class="form-control" required>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label small text-muted">Password</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+
+                <div class="text-end mb-3">
+                    <a href="#" class="small text-muted text-decoration-none">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <div class="d-grid">
+                    <button class="btn btn-dark">Sign In</button>
+                </div>
+
+            </form>
+
+            <div class="text-center mt-4">
+                <small class="text-muted">
+                    Don’t have an account?
+                    <a href="{% url 'register' %}" class="fw-semibold text-decoration-none">
+                        Register
+                    </a>
+                </small>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+/* 🔥 CARD COLOR (PROFESSIONAL) */
+.login-card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    border: 1px solid #f0f0f0;
+}
+
+/* OPTIONAL: LIGHT GRAY BACKGROUND */
+body {
+    background: #f5f7fb;
+}
+
+/* INPUT STYLE */
+.form-control {
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: #212529;
+}
+
+</style>
+
+{% endblock %}

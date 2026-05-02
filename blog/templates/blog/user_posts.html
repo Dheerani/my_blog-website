@@ -1,0 +1,88 @@
+{% comment %} {% extends 'base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">👤 My Profile</h2>
+            <p class="text-muted">Manage your posts</p>
+        </div>
+
+        <a href="{% url 'add_post' %}" class="btn btn-success">
+            ➕ New Post
+        </a>
+
+    </div>
+
+    <!-- POSTS -->
+    <div class="row">
+
+        {% for post in posts %}
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow-sm border-0">
+
+                {% if post.image %}
+                    <img src="{{ post.image.url }}"
+                         class="card-img-top"
+                         style="height:200px; object-fit:cover;">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h5 class="fw-bold">{{ post.title }}</h5>
+
+                    <p class="text-muted small">
+                        📅 {{ post.created_at|date:"M d, Y" }}
+                    </p>
+
+                    <p>{{ post.content|truncatewords:20 }}</p>
+
+                    <!-- ACTION BUTTONS -->
+                    <div class="d-flex gap-2">
+
+                        <a href="{% url 'post_detail' post.id %}"
+                           class="btn btn-outline-primary btn-sm">
+                            View
+                        </a>
+
+                        <a href="{% url 'edit_post' post.id %}"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete_post' post.id %}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure?')">
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                You have not created any posts yet.
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %} {% endcomment %}
